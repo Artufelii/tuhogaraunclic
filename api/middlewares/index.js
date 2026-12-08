@@ -7,9 +7,9 @@ const isAuthenticated =  (req, res, next) => {
 		return res.sendStatus(403)
 	}
 
-	jsw.verify(token, '***REMOVED***', async (err, decoded) => {
+	jsw.verify(token, process.env.JWT_SECRET, async (err, decoded) => {
 		if (err) {
-			console.error(err)	
+			return res.sendStatus(403)
 		}
 
 		const { _id } = decoded

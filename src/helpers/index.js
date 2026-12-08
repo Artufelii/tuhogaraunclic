@@ -42,8 +42,9 @@ export const validateToken = async (token) => {
     return false 
   }
 
-  const validate = jwt.verify(token, '***REMOVED***')
-  return validate 
+  // Never verify a JWT in the browser: the secret would ship to every
+  // visitor. Decode the payload for the UI and let the API verify it.
+  return jwt.decode(token)
 }
 
 export const concatAdress = ({ street, colony, city, state, cp }) => {

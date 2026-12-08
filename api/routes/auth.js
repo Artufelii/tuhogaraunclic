@@ -5,6 +5,8 @@ const bcrypt = require('bcrypt')
 const Admin = require('../models/Admin')
 const router = Router()
 
+const JWT_SECRET = process.env.JWT_SECRET
+
 const signToken = (admin) => {
 	return jwt.sign({
 		id: admin._id,
@@ -12,7 +14,7 @@ const signToken = (admin) => {
 		role: admin.role,
 		username: admin.username,
 		profile_img: admin.profile_img
-	}, '***REMOVED***', {
+	}, JWT_SECRET, {
 		expiresIn: "2h"
 	})
 }

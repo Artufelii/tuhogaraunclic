@@ -33,7 +33,7 @@ app.use(express.static(path.join(__dirname, '../build')))
 
 app.use(bodyParser.json())
 app.use(cors({
-	origin: "https://www.tuhogaraunclic.com",
+	origin: process.env.CORS_ORIGIN || "https://www.tuhogaraunclic.com",
 	optionsSuccessStatus: 200
 }))
 app.use(morgan('dev'))
