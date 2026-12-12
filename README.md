@@ -2,7 +2,7 @@
 
 Real estate platform for buying, selling and renting properties: public listings with map and search, plus an admin panel to publish properties and manage client inquiries.
 
-**Live demo:** [arturoalvarez.servehalflife.com:8081](http://arturoalvarez.servehalflife.com:8081/)
+**Live demo:** [tuhogar.arturoalvarez.website](https://tuhogar.arturoalvarez.website/)
 
 ## Stack
 
