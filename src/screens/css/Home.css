@@ -2,13 +2,13 @@
   position: absolute;
   width: 100%;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5)
+  background-color: rgba(0, 0, 0, 0.5);
 }
 
-.home__inicio{
+.home__inicio {
   width: 100%;
   height: 100vh;
-  background-image: url('https://res.cloudinary.com/hqerbidua/image/upload/v1634797156/Logos/portada_home_nzqogy_n83yrn.webp');
+  background-image: url("../../Logos/portada.webp");
   background-size: cover;
   display: flex;
   justify-content: center;
@@ -39,10 +39,10 @@
 }
 
 .home__inicio--call > button > a {
- color: #fefefe; 
- text-decoration: none;
- font-weight: 800;
- font-size: 15px;
+  color: #fefefe;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 15px;
 }
 
 .home__inicio--call > button:hover {
@@ -113,18 +113,18 @@
   height: auto;
   margin: 0 auto;
   padding: 20px;
-  background-image: url('https://res.cloudinary.com/hqerbidua/image/upload/v1634797156/Logos/sala_home_voqnug_blcfl0.webp');
+  background-image: url("../../Logos/media.webp");
   background-attachment: fixed;
 }
 
 .home__media:before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
   right: 0;
-  background-color: rgba(0, 0, 0, 0.6)
+  background-color: rgba(0, 0, 0, 0.6);
 }
 
 .home__media--video {
@@ -134,8 +134,9 @@
 .home__media--social {
   position: relative;
   display: grid;
-  grid-template-areas: 'title title title'
-                       'facebook instagram youtube';
+  grid-template-areas:
+    "title title title"
+    "facebook instagram youtube";
   text-align: center;
 }
 
@@ -191,7 +192,7 @@
   height: auto;
   margin: 0 auto;
   padding: 20px;
-  background-image: url('https://res.cloudinary.com/hqerbidua/image/upload/v1634797156/Logos/apartment_home_u5ivls_czqv3k.webp');
+  background-image: url("../../Logos/contacto.webp");
   background-attachment: fixed;
   background-size: cover;
   display: flex;
@@ -199,13 +200,13 @@
 }
 
 .home__contact:before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
   right: 0;
-  background-color: rgba(0, 0, 0, 0.6)
+  background-color: rgba(0, 0, 0, 0.6);
 }
 
 .home__contact--info {
@@ -258,19 +259,18 @@
 }
 
 @media (max-width: 600px) {
-
   .home__filter {
     height: 50vh;
   }
-  
-  .home__inicio{
+
+  .home__inicio {
     height: 50vh;
   }
 
   .home__inicio--call {
     width: 95%;
   }
-  
+
   .home__inicio--call > h1 {
     font-size: 33px;
   }
@@ -279,7 +279,7 @@
     width: 100%;
     margin: 0;
   }
-  
+
   .home__presentation h1 {
     margin: 30px auto;
   }
@@ -307,7 +307,7 @@
     justify-content: space-evenly;
   }
 
-  .home__media--social > a > h4{
+  .home__media--social > a > h4 {
     font-size: 15px;
   }
 
@@ -329,5 +329,4 @@
   .home__contact--info {
     display: none;
   }
-
 }
