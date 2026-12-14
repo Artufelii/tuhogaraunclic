@@ -1,6 +1,7 @@
 import React from "react"
 import { Link } from 'react-router-dom'
 import { concatAdress } from "../helpers"
+import placeholder from '../Logos/placeholder.svg'
 import './css/Propiedad.css'
 
 function PropertyGrid({ slug, title, adress, price, cover }){
@@ -8,7 +9,14 @@ function PropertyGrid({ slug, title, adress, price, cover }){
     <div className="propiedad">
       <Link to = { `/propiedades/${slug}` }>
         <div className="propiedad__portada">
-          <img src={ cover } alt={ title } />
+          <img
+            src={ cover }
+            alt={ title }
+            onError={(event) => {
+              event.currentTarget.onerror = null
+              event.currentTarget.src = placeholder
+            }}
+          />
         </div>
       </Link>
       <div className="propiedad__info">

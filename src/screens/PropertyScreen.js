@@ -4,6 +4,7 @@ import { Carousel } from 'react-responsive-carousel'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBed, faBath, faExpand, faCarSide, faRulerCombined } from '@fortawesome/free-solid-svg-icons'
 import { concatAdress, getInfo, getLocation } from '../helpers'
+import placeholder from '../Logos/placeholder.svg'
 import LoadingScreen from './LoadingScreen'
 import Layout from '../components/Layout'
 import ContactForm from '../components/ContactForm'
@@ -13,6 +14,7 @@ import './css/Property.css'
 
 const PropertyScreen = ({ handleSubmit, client, processing, succeeded, title }) => {
   const [property, setProperty] = useState({})
+  const [coverSrc, setCoverSrc] = useState('')
   const [loading, setLoading] = useState(false)
   const [adress, setAdress] = useState('')
   const [center, setCenter] = useState({
@@ -41,13 +43,29 @@ const PropertyScreen = ({ handleSubmit, client, processing, succeeded, title }) 
       .then(setLoading(false))
   }, [setLoading, slug, setProperty, setCenter] )
 
+  useEffect(() => {
+    const cover = property.images && property.images.cover
+    if (!cover) {
+      setCoverSrc('')
+      return
+    }
+    const image = new Image()
+    image.onload = () => setCoverSrc(cover)
+    image.onerror = () => setCoverSrc(placeholder)
+    image.src = cover
+    return () => {
+      image.onload = null
+      image.onerror = null
+    }
+  }, [property.images])
+
   return(
     <Layout>
       <div className="container">
         { loading ? 
             <LoadingScreen /> :
             <div className="property">
-            <div className= 'property__cover' style= {{ backgroundImage: `url(${ property && property.images && property.images.cover })` }}>
+            <div className= 'property__cover' style= {{ backgroundImage: `url(${ coverSrc || (property && property.images && property.images.cover) || '' })` }}>
                   <h1>{ property.title }</h1>
                   <h1><small>{ property.type } { property.status }</small></h1>
                 </div>
@@ -83,7 +101,14 @@ const PropertyScreen = ({ handleSubmit, client, processing, succeeded, title }) 
                             image !== '')
                           .map((image, i) => (
                             <div key={i}>
-                              <img src= { image } alt= { property.title } />
+                              <img
+                                src= { image }
+                                alt= { property.title }
+                                onError={(event) => {
+                                  event.currentTarget.onerror = null
+                                  event.currentTarget.src = placeholder
+                                }}
+                              />
                             </div>
                           )
                         )
